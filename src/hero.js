@@ -354,6 +354,44 @@
   addEventListener("pointerup", fim, no); addEventListener("pointercancel", fim, no); addEventListener("blur", soltarTudo);
   addEventListener("click", function (e) { if (noSkate || T && livre(e) && acerta(e.clientX, e.clientY, 0)) { e.stopImmediatePropagation(); e.preventDefault(); } noSkate = false; }, true); /* manobra que termina fora do skate nao clica no que esta atras */
   /* no celular a vertical continua rolando a pagina; so o tail puxado para baixo (pop) e gestos de lado ficam com o skate */
+  /* projetos no celular: arrastar para o lado troca de projeto. O gesto vira rolagem, que e o que move a galeria (projetos.js).
+     As pontas do skate, e o skate no ar, continuam sendo das manobras. */
+  var lateral = null;
+  function rolarAte(p, comp) { /* p = posicao na galeria (1.5 = entre o 2o e o 3o); desfaz a suavizacao do projetos.js para a foto seguir o dedo */
+    var R = api.trecho, i = Math.floor(p + 1e-4), f = Math.max(0, p - i);
+    window.scrollTo({ top: R.inicio + (f < 1e-3 ? i : i + 0.22 + 0.56 * (0.5 - Math.sin(Math.asin(1 - 2 * f) / 3))) * R.passo, behavior: comp });
+  }
+  function soltarLateral(parado) {
+    var l = lateral; lateral = null; if (!l || !l.r) return;
+    var a = l.p, u = a[a.length - 1], v = (u[0] - a[0][0]) / Math.max(16, u[1] - a[0][1]), para = Math.round(l.agora);
+    if (!parado && para === l.de && Math.abs(v) > 0.3 && v * (u[0] - l.x) > 0) para += v < 0 ? 1 : -1;
+    rolarAte(lim(para, 0, l.max), calmo ? "instant" : "smooth");
+  }
+  addEventListener("touchstart", function (e) {
+    if (e.touches.length > 1) { soltarLateral(true); return; }
+    lateral = null;
+    var y = window.scrollY, t = e.touches[0], R = api.trecho;
+    if (!noite || !R || alvo(y) > 0.5 || y > R.fim || raiz.classList.contains("no-board") || raiz.classList.contains("janela-aberta") || e.target.closest && e.target.closest("button,input,textarea,select,dialog,.aviso")) return;
+    var h = acerta(t.clientX, t.clientY, 0.035); if (h && (F.estado === "ar" || Math.abs(h[0]) >= 0.24)) return;
+    var max = noite.querySelectorAll(".projeto").length - 1, de = lim(Math.round((y - R.inicio) / R.passo), 0, max);
+    lateral = { x: t.clientX, y: t.clientY, de: de, agora: de, max: max, r: false, p: [] };
+  }, no);
+  addEventListener("touchmove", function (e) {
+    var l = lateral; if (!l) return;
+    var t = e.touches[0], dx = t.clientX - l.x;
+    if (!l.r) {
+      var ex = Math.abs(dx), ey = Math.abs(t.clientY - l.y);
+      if (ex + ey < 4) { comer(e); return; }
+      if (ex <= ey || !e.cancelable) { lateral = null; return; } /* vertical: a pagina rola normal */
+      l.r = true; soltarTudo();
+    }
+    comer(e);
+    l.p.push([t.clientX, e.timeStamp]); while (l.p.length > 2 && e.timeStamp - l.p[0][1] > 100) l.p.shift();
+    l.agora = lim(l.de - dx / largura, Math.max(0, l.de - 1), Math.min(l.max, l.de + 1));
+    rolarAte(l.agora, "instant");
+  }, no);
+  addEventListener("touchend", function (e) { var l = lateral; soltarLateral(!!(l && l.r && e.timeStamp - l.p[l.p.length - 1][1] > 120)); }, true);
+  addEventListener("touchcancel", function () { soltarLateral(true); }, true);
   var dedo = null;
   addEventListener("touchstart", function (e) {
     if (!livre(e)) { dedo = null; return; }
