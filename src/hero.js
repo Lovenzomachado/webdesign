@@ -23,10 +23,34 @@
     fundo.style.setProperty("--w", 3.4 * s + "px"); fundo.style.setProperty("--h", 2 * s + "px");
     fundo.style.setProperty("--x", P.x * largura - 1.7 * s + "px"); fundo.style.setProperty("--y", P.y * altura - 0.86 * s + "px");
   }
+  /* ---------- trechos: abertura clara, projetos no escuro e o resto claro ---------- */
+  var inicioProj = 900, passoProj = 800, fimProj = 0, volta = 650, noite, projetos, ultimoR = -1;
+  function medirTrechos() {
+    noite = document.querySelector(".noite"); projetos = document.querySelector(".projetos");
+    if (!noite || raiz.classList.contains("no-board")) { inicioProj = 1; fimProj = 0; volta = 1; noite = null; return; }
+    passoProj = largura < 810 ? 560 : 800; fimProj = inicioProj + (noite.querySelectorAll(".projeto").length - 1) * passoProj + 380;
+    projetos.style.height = fimProj + volta + altura + "px";
+    api.trecho = { inicio: inicioProj, passo: passoProj, fim: fimProj };
+  }
+  /* 1 = claro, 0 = projetos */
+  function alvo(y) { return noite ? lim(Math.max(1 - y / inicioProj, (y - fimProj) / volta), 0, 1) : 1; }
+  /* um circulo escuro nasce no centro do arco, cobre a tela e depois se fecha */
+  function transicao(H) {
+    if (!noite) return;
+    var s = escala() * altura, cx = P.x * largura + 0.545 * s, cy = P.y * altura + 0.54 * s, y = window.scrollY;
+    var longe = Math.max(Math.hypot(cx, cy), Math.hypot(cx - largura, cy), Math.hypot(cx, cy - altura), Math.hypot(cx - largura, cy - altura)) + 4;
+    var r = Math.pow(lim((0.97 - H) / 0.52, 0, 1), 1.35) * longe;
+    raiz.classList.toggle("escuro", r > Math.hypot(cx - largura + 60, cy - 40)); raiz.classList.toggle("escuro-esq", r > Math.hypot(cx - 120, cy - 40));
+    raiz.classList.toggle("skate-na-frente", r > 1);
+    raiz.classList.toggle("abertura-passou", y > inicioProj);
+    if (Math.abs(r - ultimoR) < 0.5) return; ultimoR = r;
+    noite.style.visibility = r > 1 ? "visible" : "hidden"; noite.style.clipPath = r >= longe - 1 ? "none" : "circle(" + r + "px at " + cx + "px " + cy + "px)";
+  }
+
   /* ---------- vagas: retangulos do HTML onde o skate fica; entre uma e outra ele rola ---------- */
   var vagas = [], pista = null, vagaPessoa = null;
   function medirVagas() {
-    var y = window.scrollY; vagas = [{ x: P.x * largura, y: P.y * altura, h: P.tamanho * altura, inc: 0 }];
+    var y = window.scrollY; vagas = [];
     document.querySelectorAll(".vaga").forEach(function (el) {
       var b = el.getBoundingClientRect(), preso = el.closest(".pista-tela"), t = preso ? preso.getBoundingClientRect().top : 0;
       vagas.push({ x: b.left + b.width / 2, y: b.top + b.height / 2 + (preso ? -t : y), h: b.height, preso: !!preso, inc: +el.dataset.inclinacao || 0 });
@@ -37,7 +61,7 @@
   function centro(v, y) { return v.preso ? v.y + pista.topo + lim(y - pista.topo, 0, pista.corre) - y : v.y - y; }
   function lugar(v, y) { var c = v.preso && y < pista.topo ? v.y : centro(v, y); return { x: v.x / largura, y: c / altura, tamanho: v.h / altura, inclinacao: P.inclinacao + (v.inc || 0), giro: P.giro, recuo: P.recuo }; }
   function estacao(y) {
-    if (vagas.length < 2) return P;
+    if (y < (inicioProj + fimProj) / 2 || !vagas.length) return P;
     var i = 0, meio = altura * 0.5; while (i < vagas.length - 1 && centro(vagas[i + 1], y) < meio) i++;
     var a = lugar(vagas[i], y); if (i === vagas.length - 1) return a;
     var b = lugar(vagas[i + 1], y), t = suave(((meio / altura - a.y) / Math.max(0.01, b.y - a.y) - 0.3) / 0.4), m = {};
@@ -152,7 +176,7 @@
 
   api.pose = function (m) {
     var agora = performance.now(), dt = Math.min(0.05, t1 ? (agora - t1) / 1000 : 0.016); t1 = agora;
-    var H = m.K.H; api.h = suave((H - 0.3) / 0.7);
+    var H = m.K.H; api.h = suave((H - 0.3) / 0.7); transicao(H);
     var W3 = m.W3, cam = m.cam;
     if (!T) {
       var V = W3.position.constructor, Q = W3.quaternion.constructor;
@@ -350,14 +374,14 @@
     if (dedo.r === 2) comer(e); else e.stopImmediatePropagation();
   }, no);
   addEventListener("touchend", function (e) { if (!e.touches.length) dedo = null; }, true);
-  api.fisica = F;
+  api.fisica = F; api.alvo = alvo; api.escuroPronto = function () { return !noite || ultimoR >= 0; };
   api.naTela = function (u) { var q = T.a.set(u * T.esc, 0, 0).applyQuaternion(F.estado === "ar" ? T.qc : T.qr).add(T.pc), e = T.e; return [((q.x * e[0] / -q.z - e[8]) + 1) / 2 * largura, (1 - (q.y * e[5] / -q.z - e[9])) / 2 * altura]; }; /* ponto do skate na tela, para testes */
   Object.defineProperty(api, "pista", { get: function () { return { ande: ande, vagas: vagas, pista: pista }; } });
   window.HERO = api;
 
   /* ---------- montagem ---------- */
   document.addEventListener("DOMContentLoaded", function () {
-    fundo = document.querySelector(".hero-fundo"); arrumarFundo(); medirVagas();
+    fundo = document.querySelector(".hero-fundo"); arrumarFundo(); medirTrechos(); transicao(alvo(window.scrollY)); medirVagas();
     if (document.fonts) document.fonts.ready.then(medirVagas);
     var corpo = document.querySelector("main"); if (corpo && window.ResizeObserver) new ResizeObserver(medirVagas).observe(corpo);
     /* barra do topo: some ao descer e volta ao subir */
@@ -370,12 +394,12 @@
     /* links internos */
     addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-      var id = a.getAttribute("href").slice(1), el = document.getElementById(id), y = id === "top" ? 0 : id === "corrimao" && pista ? pista.topo + 4 : el ? el.getBoundingClientRect().top + window.scrollY : null;
+      var id = a.getAttribute("href").slice(1), el = document.getElementById(id), y = id === "top" ? 0 : id === "projects" && noite ? inicioProj + 10 : id === "corrimao" && pista ? pista.topo + 4 : el ? el.getBoundingClientRect().top + window.scrollY : null;
       if (y === null) return; e.preventDefault();
       var j = a.closest("dialog"); if (j) j.close();
       history.replaceState(null, "", id === "top" ? location.pathname + location.search : "#" + id);
       window.scrollTo({ top: y, behavior: Math.abs(y - window.scrollY) > altura * 3 || calmo ? "instant" : "smooth" });
     });
-    addEventListener("resize", function () { medir(); medirVagas(); arrumarFundo(); });
+    addEventListener("resize", function () { medir(); medirTrechos(); medirVagas(); arrumarFundo(); ultimoR = -1; transicao(alvo(window.scrollY)); });
   });
 })();

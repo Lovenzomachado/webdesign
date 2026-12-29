@@ -8,9 +8,12 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/ClashGrotesk-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/aFTU7PB1QTsUX8KYhhiaBYyMcKw.woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="fetch" href="3d/skate.glb" crossorigin media="(min-width:810px)">
+<link rel="preload" as="fetch" href="3d/skate-celular.glb" crossorigin media="(max-width:809.98px)">
 <script defer src="config.js"></script>
 <script defer src="js/fisica.js"></script>
 <script defer src="js/hero.js"></script>
+<script defer src="js/projetos.js"></script>
 <script defer src="js/pagina.js"></script>
 <script defer src="js/motor.js"></script>
 <script defer src="js/cookies.js"></script>
@@ -23,7 +26,7 @@
 <meta property="og:title" content="Criação de Sites Profissionais e Landing Pages | Lorenzo Machado">
 <meta property="og:description" content="Criação de sites sob medida para empresas de todo o Brasil. Landing page por R$ 1.500 e projetos maiores de R$ 2.500 a R$ 8.000. Peça seu orçamento.">
 <meta name="twitter:card" content="summary_large_image">
-<script>if (new URLSearchParams(location.search).get("noboard") === "1") document.documentElement.classList.add("no-board");</script>
+<script>document.documentElement.classList.add("js");if (new URLSearchParams(location.search).get("noboard") === "1") document.documentElement.classList.add("no-board");</script>
 <noscript><style>.palco3d,.vaga,.dupla,.pista{display:none!important}</style></noscript>
 </head>
 <body>
@@ -31,28 +34,26 @@
 <header class="topo"><a class="marca" href="#top"><span>Lorenzo Machado</span><span>Web designer</span></a><button type="button" class="abre-menu" data-menu aria-haspopup="dialog">Menu</button></header>
 <div class="palco3d" aria-hidden="true"></div>
 <main>
+<div class="comeco">
 <section class="abertura" id="top"><div class="hero-fundo" aria-hidden="true"></div>
 <div class="hero-texto"><p class="hero-num">(01)</p><h1><span>criação</span> <span>de sites</span></h1><p class="hero-desc"><span>Sites profissionais e landing pages</span> <span>sob medida para empresas.</span></p><p class="hero-link"><button type="button" data-pedido>Pedir orçamento →</button></p></div>
 <p class="hero-lugar">Brasil</p></section>
-<div class="depois">
-<section class="projetos" id="projects"><h2>Projetos</h2>
-<article class="projeto">
+<section class="projetos" id="projects"><div class="noite"><h2>Projetos</h2>
+<article class="projeto" data-tom="#4a3f06"><h3><a href="https://www.retailhub.com.br/landingpages/max-titanium/znackthat/" target="_blank" rel="noopener">Znack That</a></h3>
 <a class="proj-foto" href="https://www.retailhub.com.br/landingpages/max-titanium/znackthat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:809.98px)" srcset="img/projeto-1-celular.webp" width="780" height="1560"><img src="img/projeto-1.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></picture><img class="proj-detalhe" src="img/projeto-1-detalhe.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></a>
-<div class="proj-lado"><div class="vaga" data-inclinacao="-14"></div><div class="proj-info"><h3><a href="https://www.retailhub.com.br/landingpages/max-titanium/znackthat/" target="_blank" rel="noopener">Znack That</a></h3><p>Landing page, 2026</p><p class="proj-tags">Max Titanium · Lançamento · Alimentos</p></div></div>
-</article>
-<article class="projeto">
+<div class="proj-info"><p>(1/4) Landing page, 2026</p><p>Max Titanium · Lançamento · Alimentos</p></div></article>
+<article class="projeto" data-tom="#12394a"><h3><a href="https://www.retailhub.com.br/super-pdp/docol/" target="_blank" rel="noopener">Docol</a></h3>
 <a class="proj-foto" href="https://www.retailhub.com.br/super-pdp/docol/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:809.98px)" srcset="img/projeto-2-celular.webp" width="780" height="1560"><img src="img/projeto-2.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></picture><img class="proj-detalhe" src="img/projeto-2-detalhe.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></a>
-<div class="proj-lado"><div class="vaga" data-inclinacao="12"></div><div class="proj-info"><h3><a href="https://www.retailhub.com.br/super-pdp/docol/" target="_blank" rel="noopener">Docol</a></h3><p>Página de produto, 2026</p><p class="proj-tags">Bacia DocolFlat · 3D interativo · E-commerce</p></div></div>
-</article>
-<article class="projeto">
+<div class="proj-info"><p>(2/4) Página de produto, 2026</p><p>Bacia DocolFlat · 3D interativo · E-commerce</p></div></article>
+<article class="projeto" data-tom="#4a2822"><h3><a href="https://www.retailhub.com.br/super-pdp/tania-mvp1" target="_blank" rel="noopener">Tania Bulhões</a></h3>
 <a class="proj-foto" href="https://www.retailhub.com.br/super-pdp/tania-mvp1" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:809.98px)" srcset="img/projeto-3-celular.webp" width="780" height="1560"><img src="img/projeto-3.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></picture><img class="proj-detalhe" src="img/projeto-3-detalhe.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></a>
-<div class="proj-lado"><div class="vaga" data-inclinacao="-10"></div><div class="proj-info"><h3><a href="https://www.retailhub.com.br/super-pdp/tania-mvp1" target="_blank" rel="noopener">Tania Bulhões</a></h3><p>Página de produto, 2026</p><p class="proj-tags">Mesa posta · E-commerce</p></div></div>
-</article>
-<article class="projeto">
+<div class="proj-info"><p>(3/4) Página de produto, 2026</p><p>Mesa posta · E-commerce</p></div></article>
+<article class="projeto" data-tom="#2c4238"><h3><a href="https://retailhub.com.br/super-pdp/tnf" target="_blank" rel="noopener">The North Face</a></h3>
 <a class="proj-foto" href="https://retailhub.com.br/super-pdp/tnf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><picture><source media="(max-width:809.98px)" srcset="img/projeto-4-celular.webp" width="780" height="1560"><img src="img/projeto-4.webp" width="2880" height="1800" alt="" loading="lazy" decoding="async"></picture><img class="proj-detalhe" src="img/projeto-4-detalhe.webp" width="2160" height="1350" alt="" loading="lazy" decoding="async"></a>
-<div class="proj-lado"><div class="vaga" data-inclinacao="14"></div><div class="proj-info"><h3><a href="https://retailhub.com.br/super-pdp/tnf" target="_blank" rel="noopener">The North Face</a></h3><p>Página de produto, 2026</p><p class="proj-tags">Moda outdoor · E-commerce</p></div></div>
-</article>
-</section>
+<div class="proj-info"><p>(4/4) Página de produto, 2026</p><p>Moda outdoor · E-commerce</p></div></article>
+<div class="noite-sombra" aria-hidden="true"></div></div></section>
+</div>
+<div class="depois">
 <section class="pista" id="corrimao"><div class="pista-tela"><div class="pista-texto"><h2><span>sobe no</span> <span>corrimão.</span></h2><p class="pista-nota" aria-live="polite">Role para andar. Dê o pop ao lado do ferro.</p></div><div class="vaga"></div></div></section>
 <section class="sec" id="pricing"><div class="sec-t"><h2><span>Quanto custa</span> <span>um site?</span></h2><h3>Landing page</h3><p class="sec-preco">R$ 1.500</p><p>Página única, com design e desenvolvimento. Para lançar um produto, divulgar um serviço ou receber quem vem dos seus anúncios.</p><h3>Site para empresa</h3><p class="sec-preco">R$ 2.500 a R$ 8.000</p><p>Site institucional, catálogo ou projeto interativo com várias páginas. Você recebe o valor fechado antes de começar.</p><p class="hero-link"><button type="button" data-pedido>Pedir orçamento →</button></p></div><div class="vaga"></div></section>
 <section class="sec" id="about"><div class="sec-t"><h2><span>Oi, eu sou</span> <span>Lorenzo.</span></h2><p>Trabalho com criação de sites do design ao código. Você fala direto comigo do primeiro contato até a página no ar.</p><p>Os projetos que você viu são páginas para Max Titanium, Docol, Tania Bulhões e The North Face. Em cada uma, a ideia foi deixar a pessoa mexer no produto em vez de só olhar a foto.</p><p>O skate ao lado segue a mesma ideia: é 3D, roda no navegador e não precisa instalar nada.</p></div><div class="dupla"><div class="pessoa"></div><div class="vaga"></div></div></section>

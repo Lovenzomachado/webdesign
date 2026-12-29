@@ -22,7 +22,7 @@
     var O = Object.assign({ gravidade: 9.8, altura: 1, giro: 1, cameraLenta: 0.5, ajuda: 0.3 }, op), F = this;
     F.estado = "chao"; F.p = [0, 0, 0]; F.q = [0, 0, 0, 1]; F.jogo = 0; F.ritmo = 1; F.ultimo = null;
     var z = 0, vz = 0, rx = 0, vx = 0, ry = 0, vy = 0, rz = 0, wz = 0, dx = 0, dy = 0, ux = 0, uy = 0; /* roll, pitch, yaw e deriva */
-    var pegou = false, rot = [0, 0], w = [0, 0, 0], v = [0, 0, 0], tq = 0, tv = 0, de = null, pisa = 0, inclina = 0, alvoY = null, giroT = 0, tb = 0, resto = 0, parado = 0;
+    var pegou = false, rot = [0, 0], w = [0, 0, 0], v = [0, 0, 0], tq = 0, tv = 0, de = null, pisa = 0, inclina = 0, alvoY = null, giroT = 0, tb = 0, resto = 0, parado = 0, roteiro = null;
     var lado = function () { return Math.cos(rz) < 0 ? -1 : 1; };
     var euler = function () { return mul(mul(eixo(2, rz), eixo(1, ry)), eixo(0, rx)); };
     var baixo = function (q) { var m = 9; for (var i = 0; i < PONTOS.length; i++) m = Math.min(m, gira(q, PONTOS[i])[2]); return m; };
@@ -54,9 +54,15 @@
       vy = ponta * s * (4.6 + 3.2 * u); F.estado = "ar"; pegou = false; pisa = 0; rot = [rx, rz];
       raspar(x, y, a, b, 1, true); avisa("pop", u); return true;
     };
-    F.toqueNoAr = function (x, y, a, b) { if (F.estado !== "ar" || pegou) return false; raspar(x, y, a, b, 0.85); avisa("raspada"); return true; };
+    /* manobra pronta, que sempre fecha: flips e giros em voltas inteiras. nose = true sai pela frente */
+    F.manobra = function (flips, giros, nose) {
+      if (F.estado !== "chao" || !F.pop(nose ? 0.36 : -0.36, 0, 0, 0)) return false;
+      vz = Math.sqrt(2 * O.gravidade * 0.46 * O.altura); vx = wz = ux = uy = 0;
+      roteiro = { t: 0, T: tempoAr(), rx: rx, rz: rz, a: flips * V2 * lado(), b: giros * V2 }; return true;
+    };
+    F.toqueNoAr = function (x, y, a, b) { if (F.estado !== "ar" || pegou || roteiro) return false; raspar(x, y, a, b, 0.85); avisa("raspada"); return true; };
     F.pegar = function () {
-      if (F.estado !== "ar" || pegou) return false;
+      if (F.estado !== "ar" || pegou || roteiro) return false;
       if (Math.cos(rx) > 0.5) { pegou = true; vz -= 0.7; avisa("catch"); }
       else { vx *= 0.35; wz *= 0.5; vz -= 0.5; avisa("bateu"); } /* pisou no lado errado */
       return true;
@@ -82,6 +88,7 @@
       rx -= Math.round(rx / V2) * V2; vx *= 0.15; vy *= 0.2; wz *= 0.1; giroT = k * PI / 2; z = zt; vz = 0; tb = 0; F.estado = "trilho"; avisa("trilho", { tipo: k % 2 ? "boardslide" : "50-50" }); return true;
     }
     function pousar() {
+      roteiro = null;
       var er = Math.abs(rx - Math.round(rx / V2) * V2), ey = Math.abs(rz - Math.round(rz / PI) * PI), bate = -vz;
       if (er < 0.6 && ey < 0.65 && Math.abs(ry) < 0.6) {
         var voltas = [Math.round((rx - rot[0]) / V2), Math.round((rz - rot[1]) / PI)];
@@ -124,7 +131,8 @@
       if (F.estado === "ar") {
         vz -= O.gravidade * h; z += vz * h; dx += ux * h; if (alvoY !== null) { r = mola(dy, uy, alvoY, 95, 17, h); dy = r[0]; uy = r[1]; } else dy += uy * h; ux *= 1 - 1.5 * h; if (alvoY === null) uy *= 1 - 1.5 * h;
         r = mola(ry, vy, 0, 95, 13, h); ry = r[0]; vy = r[1];
-        if (giroT !== null) { r = mola(rx, vx, 0, 900, 52, h); rx = r[0]; vx = r[1]; r = mola(rz, wz, giroT, 700, 46, h); rz = r[0]; wz = r[1]; }
+        if (roteiro) { var rt = roteiro, k = suave(0.06, 0.84, (rt.t += h) / rt.T); rx = rt.rx + rt.a * k; rz = rt.rz + rt.b * k; vx = wz = 0; }
+        else if (giroT !== null) { r = mola(rx, vx, 0, 900, 52, h); rx = r[0]; vx = r[1]; r = mola(rz, wz, giroT, 700, 46, h); rz = r[0]; wz = r[1]; }
         else if (pegou) { r = mola(rx, vx, Math.round(rx / V2) * V2, 900, 52, h); rx = r[0]; vx = r[1]; var pi = Math.round(rz / PI) * PI; if (Math.abs(rz - pi) < 0.95) { r = mola(rz, wz, pi, 420, 38, h); rz = r[0]; wz = r[1]; } else rz += wz * h; }
         else { rx += vx * h; rz += wz * h; }
         F.q = euler(); if (ferro()) { if (F.estado === "queda") return; } else if (vz < 0 && z + baixo(F.q) <= -RODA) { pousar(); if (F.estado === "queda") return; }

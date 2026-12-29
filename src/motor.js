@@ -1,8 +1,8 @@
 /* MOTOR 3D: abre o modelo, monta a luz de estudio, cuida da camera e desenha quando algo muda.
    Onde o skate fica, a fisica, a sombra e o corrimao sao do hero.js, chamado a cada quadro. */
 import {
-  ACESFilmicToneMapping, AnimationMixer, BackSide, BoxGeometry, Color, DirectionalLight, FrontSide, Group, Mesh, MeshBasicMaterial,
-  PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SRGBColorSpace, WebGLRenderer, WebGLRenderTarget
+  ACESFilmicToneMapping, AnimationMixer, BackSide, BoxGeometry, Color, DirectionalLight, FrontSide, Group, Mesh, MeshBasicMaterial, Matrix4,
+  PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SRGBColorSpace, Vector3, WebGLRenderer, WebGLRenderTarget
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
@@ -46,7 +46,7 @@ function iniciar() {
 
   const draco = new DRACOLoader().setDecoderPath("3d/draco/"), abre = new GLTFLoader().setDRACOLoader(draco);
   const mats = new Map(), rodas = [], K = { H: 1, spin: 0 };
-  let pronto = false, larg = 0, alt = 0, sujo = 2, yAntes = window.scrollY;
+  let pronto = false, larg = 0, alt = 0, sujo = 2, yAntes = window.scrollY, xAntes = 0, antes = 0, balanco = 0;
 
   function medir() {
     larg = raiz.clientWidth; alt = window.innerHeight;
@@ -54,6 +54,22 @@ function iniciar() {
     cam.aspect = larg / alt; cam.updateProjectionMatrix(); sujo = 2;
   }
   medir();
+
+  /* pose dos projetos: de perfil, com as rodas no chao do palco (--chao no css) */
+  const X = new Vector3(), Y = new Vector3(), Z = new Vector3(), M = new Matrix4();
+  function perfil() {
+    const e = cam.projectionMatrix.elements, cel = larg < 810, frente = cel ? 0.74 : Math.min(0.34, alt * 0.62 / larg), chao = cel ? 0.76 : 0.83, sobe = 0.15;
+    const d = COMPRIMENTO * e[0] / (2 * frente), giro = balanco;
+    X.set(Math.cos(giro), 0, Math.sin(giro)); Z.set(0, Math.cos(sobe), Math.sin(sobe)); Y.crossVectors(Z, X).normalize(); X.crossVectors(Y, Z).normalize();
+    skate.quaternion.setFromRotationMatrix(M.makeBasis(X, Y, Z)); skate.scale.setScalar(1);
+    skate.position.set(0, (1 - 2 * chao) / e[5] * d + 0.0872 * Math.cos(sobe), -d);
+    return larg * frente / COMPRIMENTO; /* px por metro */
+  }
+  function luzDaNoite() {
+    sol.position.set(-1.2, 2.4, 0.6).add(skate.position); lateral.position.set(2.2, 0.9, -1.4).add(skate.position); preenche.position.set(-2.2, 0.5, 1.8).add(skate.position);
+    for (const l of [sol, lateral, preenche]) l.target.position.copy(skate.position);
+    sol.intensity = 5; lateral.intensity = 4; preenche.intensity = 1.6; cena.environmentIntensity = 0.75;
+  }
 
   /* o que o hero.js recebe */
   const m = {
@@ -66,8 +82,14 @@ function iniciar() {
     requestAnimationFrame(quadro);
     if (!pronto || !(sujo > 0 || H.vivo)) return;
     sujo--;
-    const y = window.scrollY; K.spin -= (y - yAntes) / alt * 1.1 / RODA; yAntes = y;
-    m.pronto = pronto; H.pose(m); H.luz(m);
+    const agora = performance.now(), dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
+    const y = window.scrollY, x = window.PROJETOS ? window.PROJETOS.x : 0, alvo = H.alvo(y);
+    K.H += (alvo - K.H) * (1 - Math.exp(-dt * 9)); if (Math.abs(alvo - K.H) < 1e-3) K.H = alvo; else sujo = 2;
+    const metro = perfil(), claro = K.H;
+    K.spin += ((x - xAntes) / metro * (1 - claro) - (y - yAntes) / alt * 1.1 * claro) / RODA;
+    const quer = Math.max(-0.22, Math.min(0.22, (x - xAntes) / Math.max(dt, 0.008) / 9000)); balanco += (quer - balanco) * (1 - Math.exp(-dt * 6)); if (Math.abs(balanco) > 1e-3) sujo = Math.max(sujo, 1);
+    yAntes = y; xAntes = x;
+    luzDaNoite(); m.pronto = pronto; H.pose(m); H.luz(m); if (window.PROJETOS) window.PROJETOS.sombra();
     for (const r of rodas) r.rotation.y = K.spin;
     H.sombra(m); gl.render(cena, cam);
   }
