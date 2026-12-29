@@ -2,7 +2,7 @@
   "name": "webdesign",
   "private": true,
   "scripts": {
-    "build": "esbuild src/motor.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=js/motor.js && esbuild src/fisica.js src/hero.js src/pagina.js --minify --target=es2020 --outdir=js",
+    "build": "esbuild src/motor.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=js/motor.js && esbuild src/fisica.js src/hero.js src/pagina.js src/cookies.js --minify --target=es2020 --outdir=js",
     "dev": "npm run build && esbuild --servedir=. --serve=127.0.0.1:8080"
   },
   "devDependencies": {

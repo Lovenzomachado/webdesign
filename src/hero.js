@@ -277,7 +277,7 @@
     }
     return melhor < (0.105 + folga) * T.esc ? noChao(X, Y) : null;
   }
-  function livre(e) { return !(e.target.closest && e.target.closest("a,button,input,textarea,select,summary,dialog")) && !raiz.classList.contains("janela-aberta"); }
+  function livre(e) { return !(e.target.closest && e.target.closest("a,button,input,textarea,select,summary,dialog,.aviso")) && !raiz.classList.contains("janela-aberta"); }
   function velocidade(d) {
     var a = d.r, u = a[a.length - 1], i = a.length - 1; while (i > 0 && u[2] - a[i - 1][2] < 55) i--;
     var t = Math.max(0.012, (u[2] - a[i][2]) / 1000); return [(u[0] - a[i][0]) / t, (u[1] - a[i][1]) / t];

@@ -3,19 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PNNVG8DD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "100nv2rb5l9");
-</script>
 <title>Criação de Sites Profissionais e Landing Pages | Lorenzo Machado</title>
 <meta name="description" content="Criação de sites sob medida para empresas de todo o Brasil. Landing page por R$ 1.500 e projetos maiores de R$ 2.500 a R$ 8.000. Peça seu orçamento.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/ClashGrotesk-500.woff2" crossorigin>
@@ -26,6 +13,7 @@
 <script defer src="js/hero.js"></script>
 <script defer src="js/pagina.js"></script>
 <script defer src="js/motor.js"></script>
+<script defer src="js/cookies.js"></script>
 <link rel="icon" type="image/png" sizes="96x96" href="icons/icone-96.png">
 <link rel="apple-touch-icon" href="icons/icone-180.png">
 <meta name="theme-color" content="#ebe5db">
@@ -70,13 +58,13 @@
 <section class="sec" id="about"><div class="sec-t"><h2><span>Oi, eu sou</span> <span>Lorenzo.</span></h2><p>Trabalho com criação de sites do design ao código. Você fala direto comigo do primeiro contato até a página no ar.</p><p>Os projetos que você viu são páginas para Max Titanium, Docol, Tania Bulhões e The North Face. Em cada uma, a ideia foi deixar a pessoa mexer no produto em vez de só olhar a foto.</p><p>O skate ao lado segue a mesma ideia: é 3D, roda no navegador e não precisa instalar nada.</p></div><div class="dupla"><div class="pessoa"></div><div class="vaga"></div></div></section>
 <section class="sec" id="faq"><div class="sec-t"><h2><span>Antes de</span> <span>começar.</span></h2><details><summary>Quanto custa um site profissional?</summary><p>Uma landing page custa R$ 1.500. Sites com mais páginas ou funções ficam entre R$ 2.500 e R$ 8.000. O que muda o valor é o número de páginas, as animações e as integrações, como formulário, catálogo ou agenda.</p></details><details><summary>O que é uma landing page?</summary><p>É um site de página única com um só objetivo: vender um produto, captar contatos ou divulgar um lançamento. Funciona bem para anúncios, porque o visitante chega direto no que procurava.</p></details><details><summary>Landing page ou site institucional?</summary><p>Se você tem uma oferta para divulgar, a landing page resolve. Se precisa apresentar a empresa, vários serviços e ser encontrado por buscas diferentes, vale um site institucional com mais páginas.</p></details><details><summary>Criar o site sozinho ou contratar?</summary><p>Um criador de site pronto serve para testar uma ideia gastando pouco. Contratar compensa quando o site precisa passar confiança, carregar rápido e não parecer com o do concorrente.</p></details><details><summary>Meu site vai aparecer no Google?</summary><p>Ele sai preparado para isso: textos pensados a partir do que as pessoas buscam, páginas leves e boa leitura no celular. A posição depende também da concorrência e do tempo, e ninguém sério garante o primeiro lugar.</p></details><details><summary>Dá para refazer um site que já existe?</summary><p>Dá. Antes de mexer, vejo quais páginas já recebem visitas do Google, para o site novo não perder o que o antigo conquistou.</p></details><details><summary>Você atende a minha cidade?</summary><p>Sim. O atendimento é online, para empresas de todo o Brasil.</p></details></div><div class="vaga"></div></section>
 <section class="sec sec-fim" id="contato"><div class="sec-t"><h2><span>O próximo</span> <span>pode ser o seu.</span></h2><p>Conte o que sua empresa faz e o que o site precisa resolver. O orçamento sai pelo WhatsApp.</p><p class="hero-link"><button type="button" data-pedido>Pedir orçamento →</button></p></div><div class="vaga"></div>
-<footer class="pe"><span>Lorenzo Machado</span><span>Criação de sites em todo o Brasil</span><a href="#top">Voltar ao topo ↑</a></footer></section>
+<footer class="pe"><span>Lorenzo Machado</span><span>Criação de sites em todo o Brasil</span><a href="privacidade.html">Privacidade</a><button type="button" data-cookies>Cookies</button><a href="#top">Voltar ao topo ↑</a></footer></section>
 </div>
 </main>
 <dialog class="menu" id="menu" aria-label="Menu"><button type="button" class="fecha" data-fecha>Fechar ×</button><nav><ul><li><a href="#projects">Projetos</a></li><li><a href="#pricing">Preços</a></li><li><a href="#about">Sobre</a></li><li><a href="#faq">Dúvidas</a></li><li><a href="#contato">Contato</a></li><li><a href="#corrimao">Corrimão</a></li></ul></nav><p>Atendimento online em todo o Brasil</p></dialog>
 <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo"><div class="pedido-folha"><button type="button" class="fecha" data-fecha>Fechar ×</button>
-<h2 id="pedido-titulo">Conte sobre o seu projeto.</h2><p>A mensagem abre pronta no seu WhatsApp. É só enviar.</p>
-<form id="form-pedido"><label class="campo"><span>Nome *</span><input type="text" name="Nome" autocomplete="name" required></label><label class="campo"><span>Projeto *</span><textarea name="Projeto" rows="3" required></textarea></label>
+<h2 id="pedido-titulo">Conte sobre o seu projeto.</h2><p>A mensagem abre pronta no seu WhatsApp. É só enviar. <a href="privacidade.html">Privacidade</a></p>
+<form id="form-pedido" data-clarity-mask="true"><label class="campo"><span>Nome *</span><input type="text" name="Nome" autocomplete="name" required></label><label class="campo"><span>Projeto *</span><textarea name="Projeto" rows="3" required></textarea></label>
 <fieldset><legend>Preciso de *</legend><div class="opcoes"><label><input type="radio" name="Preciso de" value="Site novo" required><span>Site novo</span></label><label><input type="radio" name="Preciso de" value="Landing page" required><span>Landing page</span></label><label><input type="radio" name="Preciso de" value="Refazer meu site" required><span>Refazer meu site</span></label><label><input type="radio" name="Preciso de" value="Ainda não sei" required><span>Ainda não sei</span></label></div></fieldset>
 <fieldset><legend>Investimento *</legend><div class="opcoes"><label><input type="radio" name="Investimento" value="R$ 1.500" required><span>R$ 1.500</span></label><label><input type="radio" name="Investimento" value="R$ 2.500 a 5.000" required><span>R$ 2.500 a 5.000</span></label><label><input type="radio" name="Investimento" value="R$ 5.000 a 8.000" required><span>R$ 5.000 a 8.000</span></label><label><input type="radio" name="Investimento" value="Acima de R$ 8.000" required><span>Acima de R$ 8.000</span></label></div></fieldset>
 <fieldset><legend>Começo</legend><div class="opcoes"><label><input type="radio" name="Começo" value="O quanto antes"><span>O quanto antes</span></label><label><input type="radio" name="Começo" value="Em 1 ou 2 meses"><span>Em 1 ou 2 meses</span></label><label><input type="radio" name="Começo" value="Mais para frente"><span>Mais para frente</span></label></div></fieldset>
