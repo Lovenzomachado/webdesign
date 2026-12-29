@@ -1,0 +1,133 @@
+/* CORES E LETRAS */
+:root{--tinta:#1d1b18;--tinta-2:#6b665e;--papel:#ebe5db;--mono:400 12px/1.5 "DM Mono",ui-monospace,monospace;--sai:cubic-bezier(.16,1,.3,1)}
+@font-face{font-family:"Clash Grotesk";font-weight:400;font-display:swap;src:url(../fonts/ClashGrotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Clash Grotesk";font-weight:500;font-display:swap;src:url(../fonts/ClashGrotesk-500.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(../fonts/aFTU7PB1QTsUX8KYhhiaBYyMcKw.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--papel)}
+body{margin:0;color:var(--tinta);font:400 17px/1.5 "Clash Grotesk",sans-serif;-webkit-font-smoothing:antialiased;background:url(../img/hero-papel.webp) 0 0/384px var(--papel)}
+html.janela-aberta{overflow:hidden;scrollbar-gutter:stable}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:4px}
+::selection{background:var(--tinta);color:var(--papel)}
+.pular{position:fixed;left:16px;top:-80px;z-index:20;padding:12px 16px;background:var(--tinta);color:var(--papel);font:var(--mono)}.pular:focus{top:16px}
+
+/* CAMADAS: papel, skate (1), conteudo (3), topo (5) */
+.palco3d{position:fixed;inset:0;z-index:1;pointer-events:none}.palco3d canvas{display:block}
+.no-board .palco3d{display:none}
+.hero-entra{animation:hero-surge .7s ease-out backwards}@keyframes hero-surge{from{opacity:0}}
+
+/* TOPO */
+.topo{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:24px;font:var(--mono);letter-spacing:.04em;text-transform:uppercase;pointer-events:none;transition:opacity .3s,translate .3s}
+.topo>*{pointer-events:auto}.marca{color:inherit;text-decoration:none}.marca span{display:block}
+.abre-menu,.fecha{appearance:none;border:0;background:none;margin:-12px;padding:12px;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.abre-menu:after{content:"";display:inline-block;vertical-align:middle;width:28px;height:1px;margin-left:22px;background:currentColor;transition:width .4s var(--sai)}.abre-menu:hover:after{width:40px}
+.rolou .marca{visibility:hidden}
+.topo-some .topo:not(:focus-within){opacity:0;translate:0 -12px}.topo-some .topo:not(:focus-within)>*{pointer-events:none}
+
+/* ABERTURA */
+.abertura{position:relative;height:100vh;height:100svh;min-height:520px}
+.hero-fundo{position:absolute;inset:0 0 -30vh;pointer-events:none;background:url(../img/hero-fundo.webp) var(--x) var(--y)/var(--w) var(--h) no-repeat;mix-blend-mode:multiply;filter:grayscale(1) brightness(1.06);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.hero-texto{position:absolute;z-index:3;left:24px;top:37.5vh;pointer-events:none}.hero-texto button{pointer-events:auto}
+.hero-num,.hero-desc,.hero-link,.hero-lugar{margin:0;font:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.hero-num{color:var(--tinta-2)}.hero-lugar{position:absolute;z-index:3;left:24px;bottom:20px}
+.hero-texto h1{margin:22px 0 0 -.045em;font:500 clamp(60px,10.4vh,132px)/.88 "Clash Grotesk",sans-serif;letter-spacing:-.035em}
+.hero-texto h1 span,.hero-desc span{display:block}.hero-desc{margin-top:34px}.hero-link{margin-top:26px}
+@media (prefers-reduced-motion:no-preference){
+  .hero-texto>*{animation:hero-sobe 1s var(--sai) both}.hero-texto h1{animation-delay:.08s}.hero-texto .hero-desc{animation-delay:.18s}.hero-texto .hero-link{animation-delay:.26s}
+  @keyframes hero-sobe{from{opacity:0;transform:translateY(14px)}}
+}
+
+/* PROJETOS: foto de um lado, skate do outro; na troca ele passa por baixo da foto */
+.depois{position:relative;z-index:3;pointer-events:none}
+.depois a,.depois button,.depois summary,.depois .sec-t p{pointer-events:auto}
+.projetos{padding:18vh 24px 6vh}
+.projeto{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px;align-items:end;margin-top:22vh}
+.projetos h2+.projeto{margin-top:8vh}
+.projeto:nth-of-type(even){grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.projeto:nth-of-type(even) .proj-foto{order:2}
+.proj-foto{position:relative;display:block;overflow:hidden;background:#d9d2c6}
+.proj-foto img{display:block;width:100%;height:auto}
+.proj-foto .proj-detalhe{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(100% 0 0);transition:clip-path .7s var(--sai)}
+@media (hover:hover){.projeto:has(a:hover) .proj-detalhe{clip-path:inset(0)}}
+.projeto:has(a:focus-visible) .proj-detalhe{clip-path:inset(0)}
+.proj-lado .vaga{height:50vh}
+.proj-info{margin-top:5vh}
+.depois .proj-info h3{margin:0 0 12px -.03em;font:500 clamp(34px,3.4vw,60px)/.95 "Clash Grotesk",sans-serif;letter-spacing:-.03em;text-transform:none;color:var(--tinta)}
+.proj-info h3 a{color:inherit;text-decoration:none}.proj-info h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+.depois .proj-info p{font:var(--mono);letter-spacing:.04em;text-transform:uppercase}.depois .proj-tags{color:var(--tinta-2)}
+
+/* SECOES */
+.depois h2{margin:0 0 0 -.04em;font:500 clamp(44px,min(8.4vh,5.4vw),104px)/.9 "Clash Grotesk",sans-serif;letter-spacing:-.035em}
+.depois h2 span{display:block}
+.depois p{margin:0;font:400 17px/1.5 "Clash Grotesk",sans-serif;max-width:52ch}
+.pista{height:calc(2700px + 100vh)}
+.pista-tela{position:sticky;top:0;height:100vh;overflow:hidden}
+.pista-texto{position:absolute;left:24px;bottom:9vh}
+.depois .pista-nota{margin-top:26px;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+.pista .vaga{position:absolute;left:46%;width:20%;top:36%;height:52%}
+.sec{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;min-height:120vh;padding:16vh 24px;box-sizing:border-box;align-items:center}
+.sec .vaga{height:62vh}
+/* secao Sobre: a pessoa e o skate na mesma escala (0,8 m para 1,76 m) */
+.dupla{--alt:min(80vh,56vw);position:relative;height:var(--alt)}.pessoa{position:absolute;left:0;width:62%;height:100%}.dupla .vaga{position:absolute;right:0;width:36%;bottom:0;height:calc(var(--alt)*.455)}
+.sec-t>p+p{margin-top:16px}.sec-t h2+*{margin-top:40px}
+.depois .sec-preco{font:400 28px/1.2 "DM Mono",monospace;letter-spacing:-.02em}
+.sec blockquote{margin:44px 0 0}.depois blockquote p{font-weight:500;font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.sec cite{display:block;margin-top:10px;font:400 12px/1.5 "DM Mono",monospace;color:var(--tinta-2)}
+.depois .hero-link{margin-top:32px;font:400 12px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.hero-link button{appearance:none;border:0;margin:0;padding:8px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/100% 1px no-repeat}
+.hero-link button:focus-visible,.depois summary:focus-visible,.pe a:focus-visible{outline:1px solid var(--tinta);outline-offset:4px}
+.sec details{border-top:1px solid #1d1b1826;max-width:640px}.sec details:last-child{border-bottom:1px solid #1d1b1826}
+.sec summary{display:flex;justify-content:space-between;gap:16px;padding:16px 0;font:500 19px/1.3 "Clash Grotesk",sans-serif;cursor:pointer;list-style:none}
+.sec summary::-webkit-details-marker{display:none}.sec summary:after{content:"+";font:400 16px/1.5 "DM Mono",monospace}
+.sec details[open] summary:after{content:"–"}.sec details p{padding:0 40px 20px 0;color:#45413a}
+.sec-fim{min-height:100vh;padding-bottom:110px}
+.pe{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-wrap:wrap;gap:8px 32px;font:400 12px/1.5 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.02em}
+.pe a{color:inherit;text-decoration:none}.pe a:hover{text-decoration:underline;text-underline-offset:4px}.pe a:last-child{margin-left:auto}
+@media (max-width:809.98px){
+  .pista{height:calc(2300px + 100svh)}.pista-tela{height:100svh}.pista-texto{left:16px;bottom:5svh}
+  .pista .vaga{left:22%;width:44%;top:26%;height:42%}.depois .pista-nota{max-width:23ch}
+  .depois h2{font-size:clamp(42px,12vw,64px)}
+  .sec{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-end;gap:7svh;min-height:0;padding:9svh 16px}
+  .sec .vaga{height:50svh;flex:none}.dupla{--alt:56svh;flex:none}.dupla .vaga{height:calc(var(--alt)*.455)}.sec-t h2+*{margin-top:26px}.sec-fim{padding-bottom:150px}
+  .pe{left:16px;right:16px}.pe a:last-child{margin-left:0}
+}
+.depois h3{margin:36px 0 0;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2)}
+.depois h3+.sec-preco{margin-top:6px}.pe span{color:var(--tinta-2)}
+
+/* JANELAS: menu e pedido de orcamento */
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;color:var(--papel);background:var(--tinta)}
+dialog::backdrop{background:#1d1b1880}
+dialog .fecha,dialog p{font:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+dialog :focus-visible{outline-color:currentColor}
+.menu{width:100%;height:100%;padding:24px}.menu[open]{display:flex;flex-direction:column}
+.menu .fecha{align-self:flex-end}.menu nav{margin:auto 0}.menu ul{list-style:none;margin:0;padding:0}
+.menu li a{display:block;padding:1vh 0;color:inherit;text-decoration:none;font:500 clamp(40px,9.5vh,104px)/.98 "Clash Grotesk",sans-serif;letter-spacing:-.035em;transition:translate .4s var(--sai)}
+.menu li a:hover{translate:24px 0}.menu p{margin:0;color:#a8a197}
+.pedido{position:fixed;inset:0 0 0 auto;width:min(620px,100%);height:100%;overflow:auto;overscroll-behavior:contain;color:var(--tinta);background:var(--papel)}
+.pedido-folha{padding:24px;display:flex;flex-direction:column}.pedido .fecha{align-self:flex-end}
+.pedido h2{margin:5vh 0 14px;font:500 clamp(36px,5vw,56px)/.95 "Clash Grotesk",sans-serif;letter-spacing:-.03em}.pedido p{margin:0;color:var(--tinta-2)}
+.pedido form{margin-top:36px}.pedido fieldset{border:0;margin:28px 0 0;padding:0}
+.pedido legend,.campo>span{display:block;padding:0;margin-bottom:10px;font:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.campo{display:block;margin-top:24px}
+.campo input,.campo textarea{display:block;width:100%;border:0;border-bottom:1px solid var(--tinta-2);border-radius:0;background:none;padding:8px 0 10px;font:400 20px/1.35 "Clash Grotesk",sans-serif;color:inherit;resize:vertical}
+.campo input:focus,.campo textarea:focus{outline:0;border-color:var(--tinta);box-shadow:0 1px 0 var(--tinta)}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}.opcoes label{position:relative;cursor:pointer}.opcoes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opcoes span{display:block;padding:11px 14px;border:1px solid #1d1b1840;font-size:16px;line-height:1.2;transition:background .2s,color .2s}
+.opcoes label:hover span{border-color:var(--tinta)}.opcoes input:checked+span{background:var(--tinta);color:var(--papel)}.opcoes input:focus-visible+span{outline:2px solid var(--tinta);outline-offset:3px}
+.envia{appearance:none;border:0;width:100%;margin-top:36px;padding:20px;background:var(--tinta);color:var(--papel);font:500 20px/1 "Clash Grotesk",sans-serif;cursor:pointer}.envia:hover{background:#000}
+@media (prefers-reduced-motion:no-preference){.pedido[open]{animation:entra .5s var(--sai)}@keyframes entra{from{translate:60px 0;opacity:0}}}
+
+/* SEM 3D: aparelho antigo ou ?noboard=1 */
+.no-board .vaga,.no-board .dupla,.no-board .pista{display:none}
+
+@media (max-width:809.98px){
+  .topo{padding:16px}.hero-texto{left:16px;top:calc(100svh - 296px)}.hero-lugar{left:16px;bottom:14px}
+  .hero-num,.hero-desc,.hero-link,.hero-lugar{font-size:11px}
+  .hero-texto h1{font-size:clamp(50px,14.6vw,76px);margin-top:14px}.hero-desc{margin-top:20px}.hero-texto .hero-link{margin-top:14px}
+  /* no celular: tela mobile do projeto de um lado, skate do outro, nome embaixo */
+  .projetos{padding:12svh 16px 4svh}
+  .projeto,.projeto:nth-of-type(even){grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"foto skate" "info info";gap:20px 16px;align-items:stretch;margin-top:12svh}
+  .projeto:nth-of-type(even){grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-areas:"skate foto" "info info"}
+  .proj-lado{display:contents}.proj-foto{grid-area:foto;order:0!important;aspect-ratio:1/2}.proj-foto img{height:100%;object-fit:cover}.proj-foto .proj-detalhe{display:none}
+  .proj-lado .vaga{grid-area:skate;height:auto;margin:34% 0}.proj-info{grid-area:info;margin:0}
+}
