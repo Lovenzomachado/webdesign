@@ -80,7 +80,7 @@ function iniciar() {
 
   function quadro() {
     requestAnimationFrame(quadro);
-    if (!pronto || !(sujo > 0 || H.vivo)) return;
+    if (!pronto || !(sujo > 0 || H.vivo || H.fisica.vivo())) return; /* o toque no skate nao chega aqui: quem acorda o desenho e a fisica */
     sujo--;
     const agora = performance.now(), dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
     const y = window.scrollY, x = window.PROJETOS ? window.PROJETOS.x : 0, alvo = H.alvo(y);
