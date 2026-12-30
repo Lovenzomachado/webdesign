@@ -1,7 +1,7 @@
 /* MOTOR 3D: abre o modelo, monta a luz de estudio, cuida da camera e desenha quando algo muda.
    Onde o skate fica, a fisica, a sombra e o corrimao sao do hero.js, chamado a cada quadro. */
 import {
-  ACESFilmicToneMapping, AnimationMixer, BackSide, BoxGeometry, Color, DirectionalLight, FrontSide, Group, Mesh, MeshBasicMaterial, Matrix4,
+  ACESFilmicToneMapping, AnimationMixer, BackSide, BoxGeometry, BufferGeometry, Color, Float32BufferAttribute, DirectionalLight, FrontSide, Group, Mesh, MeshBasicMaterial, Matrix4,
   PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SRGBColorSpace, Vector3, WebGLRenderer, WebGLRenderTarget
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -75,7 +75,7 @@ function iniciar() {
   const m = {
     gl, cena, cam, W3: skate, K, mats, tela, comp: COMPRIMENTO, chao: [], reflexo: null, sol, r1: lateral, r2: preenche, pronto: false,
     abrirGlb: (url) => abre.loadAsync(url),
-    Malha: Mesh, Caixa: BoxGeometry, Plano: PlaneGeometry, Grupo: Group, Basico: MeshBasicMaterial, Shader: ShaderMaterial, Alvo: WebGLRenderTarget, Mixer: AnimationMixer
+    Malha: Mesh, Geo: BufferGeometry, Atr: Float32BufferAttribute, Caixa: BoxGeometry, Plano: PlaneGeometry, Grupo: Group, Basico: MeshBasicMaterial, Shader: ShaderMaterial, Alvo: WebGLRenderTarget, Mixer: AnimationMixer
   };
 
   function quadro() {
@@ -86,7 +86,7 @@ function iniciar() {
     const y = window.scrollY, x = window.PROJETOS ? window.PROJETOS.x : 0, alvo = H.alvo(y);
     K.H += (alvo - K.H) * (1 - Math.exp(-dt * 9)); if (Math.abs(alvo - K.H) < 1e-3) K.H = alvo; else sujo = 2;
     const metro = perfil(), claro = K.H;
-    K.spin += ((x - xAntes) / metro * (1 - claro) - (y - yAntes) / alt * 1.1 * claro) / RODA;
+    K.spin += ((x - xAntes) / metro * (1 - claro) - (y - yAntes) / alt * 1.1 * claro * (window.QUARTER ? 1 - window.QUARTER.peso : 1)) / RODA;
     const quer = Math.max(-0.22, Math.min(0.22, (x - xAntes) / Math.max(dt, 0.008) / 9000)); balanco += (quer - balanco) * (1 - Math.exp(-dt * 6)); if (Math.abs(balanco) > 1e-3) sujo = Math.max(sujo, 1);
     yAntes = y; xAntes = x;
     luzDaNoite(); m.pronto = pronto; H.pose(m); H.luz(m); if (window.PROJETOS) window.PROJETOS.sombra();

@@ -48,23 +48,25 @@
   }
 
   /* ---------- vagas: retangulos do HTML onde o skate fica; entre uma e outra ele rola ---------- */
-  var vagas = [], pista = null, vagaPessoa = null;
+  var vagas = [], pista = null, rampa = null, vagaPessoa = null;
   function medirVagas() {
     var y = window.scrollY; vagas = [];
+    var trecho = function (c) { return c ? { el: c, topo: c.getBoundingClientRect().top + y, corre: c.offsetHeight - altura } : null; };
+    pista = trecho(document.querySelector(".pista:not(.rampa)")); rampa = window.QUARTER ? trecho(document.querySelector(".rampa")) : null;
+    if (!noite) vagas.push({ x: P.x * largura, y: P.y * altura, h: P.tamanho * altura, inc: 0 }); /* pagina sem projetos: a abertura tambem e uma vaga */
     document.querySelectorAll(".vaga").forEach(function (el) {
       var b = el.getBoundingClientRect(), preso = el.closest(".pista-tela"), t = preso ? preso.getBoundingClientRect().top : 0;
-      vagas.push({ x: b.left + b.width / 2, y: b.top + b.height / 2 + (preso ? -t : y), h: b.height, preso: !!preso, inc: +el.dataset.inclinacao || 0 });
+      vagas.push({ x: b.left + b.width / 2, y: b.top + b.height / 2 + (preso ? -t : y), h: b.height, preso: !preso ? null : rampa && rampa.el.contains(el) ? rampa : pista, inc: +el.dataset.inclinacao || 0 });
     });
     var g = document.querySelector(".pessoa"), gb = g && g.getBoundingClientRect(); vagaPessoa = gb && gb.height ? { x: gb.left + gb.width / 2, y: gb.top + gb.height / 2 + y, h: gb.height } : null;
-    var c = document.querySelector(".pista"); pista = c ? { topo: c.getBoundingClientRect().top + y, corre: c.offsetHeight - altura } : null;
   }
-  function centro(v, y) { return v.preso ? v.y + pista.topo + lim(y - pista.topo, 0, pista.corre) - y : v.y - y; }
-  function lugar(v, y) { var c = v.preso && y < pista.topo ? v.y : centro(v, y); return { x: v.x / largura, y: c / altura, tamanho: v.h / altura, inclinacao: P.inclinacao + (v.inc || 0), giro: P.giro, recuo: P.recuo }; }
+  function centro(v, y) { return v.preso ? v.y + v.preso.topo + lim(y - v.preso.topo, 0, v.preso.corre) - y : v.y - y; }
+  function lugar(v, y) { var c = v.preso && y < v.preso.topo ? v.y : centro(v, y); return { x: v.x / largura, y: c / altura, tamanho: v.h / altura, inclinacao: P.inclinacao + (v.inc || 0), giro: P.giro, recuo: P.recuo }; }
   function estacao(y) {
-    if (y < (inicioProj + fimProj) / 2 || !vagas.length) return P;
+    if (noite && y < (inicioProj + fimProj) / 2 || !vagas.length) return P;
     var i = 0, meio = altura * 0.5; while (i < vagas.length - 1 && centro(vagas[i + 1], y) < meio) i++;
     var a = lugar(vagas[i], y); if (i === vagas.length - 1) return a;
-    var b = lugar(vagas[i + 1], y), t = suave(((meio / altura - a.y) / Math.max(0.01, b.y - a.y) - 0.3) / 0.4), m = {};
+    var b = lugar(vagas[i + 1], y), by = centro(vagas[i + 1], y) / altura, t = suave(((meio / altura - a.y) / Math.max(0.01, by - a.y) - 0.3) / 0.4), m = {};
     for (var k in a) m[k] = a[k] + (b[k] - a[k]) * t; return m;
   }
 
@@ -129,7 +131,7 @@
     grupo.visible = perto && op > 0.01; if (!grupo.visible) return;
     grupo.sombra.uniforms.op.value = grupo.ferro.uniforms.op.value = op;
     mPista.forEach(function (x) { x.opacity = op * (x.userData.o || 1); });
-    descanso(lugar(vagas.find(function (v) { return v.preso; }), y), cam, m.comp, T.p, T.q); T.q.premultiply(T.qb).premultiply(T.ry); T.p.multiplyScalar(1 + 0.3 * F.jogo);
+    descanso(lugar(vagas.find(function (v) { return v.preso === pista; }), y), cam, m.comp, T.p, T.q); T.q.premultiply(T.qb).premultiply(T.ry); T.p.multiplyScalar(1 + 0.3 * F.jogo);
     grupo.position.set(ande, 0, 0).applyQuaternion(T.q).add(T.p).applyMatrix4(cam.matrixWorld); grupo.quaternion.copy(T.qa).multiply(T.q);
   }
 
@@ -198,7 +200,9 @@
     var esc = W3.scale.x + (1 - W3.scale.x) * h;
     if (h > 1e-3) {
       descanso(L, cam, m.comp, T.p, T.q); T.q.premultiply(T.qb).premultiply(T.ry); T.p.y -= sobra * 0.12 * 2 * -T.p.z / e[5];
-      T.p.multiplyScalar(1 + 0.3 * F.jogo * h); T.pr.lerp(T.p, h); T.qr.slerp(T.q, h);
+      T.p.multiplyScalar(1 + 0.3 * F.jogo * h);
+      if (rampa) window.QUARTER.pose(m, T, F, rampa, vagas.find(function (v) { return v.preso === rampa; }), y, dt, [largura, altura], mx, my);
+      T.pr.lerp(T.p, h); T.qr.slerp(T.q, h);
     }
     T.esc = esc;
     /* a fisica entra por cima do descanso, em qualquer parte da pagina */
@@ -208,7 +212,7 @@
     T.pai.invert(); W3.quaternion.copy(T.pai).multiply(T.qa).multiply(T.qc); W3.scale.setScalar(esc);
     porPista(m, cam); porPessoa(m, cam, y, dt);
     api.entrada = ent;
-    api.vivo = (t0 && ent < 1) || (gente && gente.eixo && (gente.eixo.visible && !calmo || !gente.pronto || gente.texturas.length || gente.aquecer)) || Math.abs(andeAlvo - ande) > 1e-3 || F.vivo() || Math.abs(tx - mx) + Math.abs(ty - my) > 0.004;
+    api.vivo = (t0 && ent < 1) || (rampa && window.QUARTER.anda) || (gente && gente.eixo && (gente.eixo.visible && !calmo || !gente.pronto || gente.texturas.length || gente.aquecer)) || Math.abs(andeAlvo - ande) > 1e-3 || F.vivo() || Math.abs(tx - mx) + Math.abs(ty - my) > 0.004;
   };
 
   /* no mundo claro o chao dos projetos e transparente: nem desenha */
@@ -237,7 +241,7 @@
   var S = null;
   api.sombra = function (m) {
     if (!T) return;
-    var h = api.h, op = suave((h - 0.55) / 0.45) * suave((api.entrada || 0) * 1.3);
+    var h = api.h, op = suave((h - 0.55) / 0.45) * suave((api.entrada || 0) * 1.3) * (rampa ? 1 - suave(window.QUARTER.peso * 1.6) : 1);
     if (!S) {
       if (op <= 0) return;
       var alvo = new m.Alvo(256, 256, { generateMipmaps: true, minFilter: 1008, depthBuffer: false });
@@ -290,7 +294,8 @@
     return [x / T.esc, y / T.esc];
   }
   function raio(X, Y) { return T.b.set((X / largura * 2 - 1 + T.e[8]) / T.e[0], (1 - Y / altura * 2 + T.e[9]) / T.e[5], -1); }
-  function ehLado(q, n) { return Math.abs(q.dot(n)) / q.length() < 0.45; }
+  function naRampa() { return !!rampa && window.QUARTER.peso > 0.5; }
+  function ehLado(q, n) { return naRampa() || Math.abs(q.dot(n)) / q.length() < 0.45; }
   /* o dedo esta sobre o skate? devolve o ponto no comprimento/largura vistos de cima */
   function acerta(X, Y, folga) {
     if (!T || !T.e || !t0) return null;
@@ -312,6 +317,7 @@
     if (d.toque && dedo && dedo.r !== 2) return false;
     var k = C.fisica && C.fisica.sensibilidade || 1.5, v = velocidade(d).map(function (x) { return x * k; }), n = Math.hypot(v[0], v[1]), andou = Math.hypot(d.x - d.mx, d.y - d.my);
     var cru = v; if (d.lado && F.estado !== "ar") v = [v[1], v[0]]; /* de lado, puxar para baixo e o pop; para o lado, shove */
+    if (naRampa() && F.estado !== "ar") { var px = d.px - d.sx, py = d.py - d.sy; v = Math.abs(px) < Math.abs(py) * 0.55 ? [n, 0] : [n * 0.6, (px < 0 ? -1 : 1) * n * 0.6]; } /* na curva: para baixo, pop reto; na diagonal, shove */
     if (n < 0.6 || andou < (F.estado === "ar" ? 0.045 : 0.08)) return false;
     var ok = F.estado !== "ar" ? d.ponta && F.pop(d.x0, d.y0, v[0], v[1]) : F.toqueNoAr(d.x0, d.y0, v[0], v[1]);
     if (ok) { d.gasto = true; d.dir = [cru[0] / n, cru[1] / n]; pisar(); }

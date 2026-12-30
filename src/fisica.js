@@ -45,7 +45,7 @@
       ux = lim(ux + a * 0.05, -0.3, 0.3); uy = lim(uy + b * 0.06, -0.3, 0.3);
     }
     F.pop = function (x, y, a, b) {
-      if (Math.abs(x) < 0.2) return false;
+      if (F.preso || Math.abs(x) < 0.2) return false; /* preso: no cano da rampa nao da para dar o pop */
       if (F.estado === "volta" && tv > 0.45) { F.estado = "chao"; z = vz = rx = vx = ry = vy = wz = dx = dy = ux = uy = 0; } /* ja quase em pe: aceita outra */
       if (F.estado !== "chao" && F.estado !== "trilho") return false;
       var B = F.trilho, noFerro = F.estado === "trilho"; alvoY = noFerro ? 0 : B && B.ativo ? B.y : null; /* perto do corrimao o pop leva ate ele; em cima dele, tira */

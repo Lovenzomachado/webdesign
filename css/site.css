@@ -98,7 +98,7 @@ button{font:inherit;color:inherit}
   .pista .vaga{left:22%;width:44%;top:26%;height:42%}.depois .pista-nota{max-width:23ch}
   .depois h2{font-size:clamp(42px,12vw,64px)}
   .sec{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-end;gap:7svh;min-height:0;padding:9svh 16px}
-  .sec .vaga{height:50svh;flex:none}.dupla{--alt:56svh;flex:none}.dupla .vaga{height:calc(var(--alt)*.455)}.sec-t h2+*{margin-top:26px}.sec-fim{padding-bottom:150px}
+  .sec .vaga{height:50svh;flex:none}.dupla{--alt:56svh;flex:none}.dupla .vaga{height:calc(var(--alt)*.455)}.sec-t h2+*{margin-top:26px}.sec-fim{padding-bottom:190px}
   .pe{left:16px;right:16px}.pe a:last-child{margin-left:0}
 }
 .depois h3{margin:36px 0 0;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--tinta-2)}
@@ -154,3 +154,13 @@ dialog :focus-visible{outline-color:currentColor}
   .js:not(.no-board) .proj-info{left:16px;right:16px;bottom:9svh;display:block;text-align:center}.js:not(.no-board) .proj-info p+p{margin-top:4px;opacity:.7}
   .js:not(.no-board) .noite-sombra{width:66vw;margin-left:-33vw;height:2.4svh}
 }
+
+/* RAMPA (src/quarter.js): mesma trava da .pista; a .vaga marca o centro da cena */
+.rampa .pista-texto{top:calc(24px + 9vh);bottom:auto}
+.pista.rampa .vaga{left:36%;width:52%;top:34%;height:46%}
+.abertura h1.longo{font-size:clamp(52px,9.4vh,120px)}
+.preco-lista{margin:0;max-width:640px}.preco-lista div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-top:1px solid #1d1b1826}.preco-lista div:last-child{border-bottom:1px solid #1d1b1826}
+.preco-lista dt{font-weight:500;font-size:19px;line-height:1.3}.preco-lista dd{margin:0;font:400 16px/1.5 "DM Mono",monospace;text-align:right}
+.sec-t .preco-lista+p{margin-top:24px}
+@media (max-width:809.98px){.abertura h1.longo{font-size:clamp(44px,13vw,68px)}.rampa .pista-texto{top:11svh}.pista.rampa .vaga{left:5%;width:90%;top:44%;height:36%}}
+.sec-t p a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}.sec-t h3+p:not(.sec-preco){margin-top:6px}

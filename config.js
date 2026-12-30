@@ -20,6 +20,13 @@ window.SITE = {
     "altura": 0.2, "lado": -0.28,
     "falas": { "50-50": "50-50.", "boardslide": "Boardslide.", "caiu": "Bateu no ferro. Tenta de novo." }
   },
+  "quarter": { /* rampa, em metros. 0.9144 = 3 pes, 1.8288 = 6 pes */
+    "altura": 0.9144, "raio": 1.8288, "largura": 1.2192, "plataforma": 0.6096,
+    "cano": 0.0603, "canoAcima": 0.00635, "canoFora": 0.0095, "chapa": 0.3048, /* coping: diametro e quanto sobra acima da plataforma e para dentro da curva */
+    "embalo": 1.45, /* metros de chao antes da curva */
+    "vista": 4.3, "vistaCelular": 2.15, /* largura da cena na tela: menor = mais perto */
+    "fala": "Rock to fakie."
+  },
   "pessoa": { "arquivo": "3d/eu-andando.glb", "altura": 1.76, "giro": -20, "passo": 1 }, /* secao Sobre. altura em metros, passo = velocidade */
   "textos": {
     "Menu": "Menu",
